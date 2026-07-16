@@ -73,7 +73,7 @@ class HashMap {
     return this.#buckets[hashKey].contains(key);
   }
 
-  //remove the
+  //remove the the node based on key
   remove(key) {
     const hashKey = this.hash(key);
     if (!this.#buckets[hashKey]) return;
@@ -85,16 +85,18 @@ class HashMap {
       return hasRemove;
     }
   }
-
+  //return the total size of values in every bucket
   length() {
     return this.#size;
   }
 
+  //clears the bucket and set size to 0
   clear() {
     this.#buckets = new Array(16);
     this.#size = 0;
   }
 
+  // returns array of keys
   keys() {
     let result = [];
     const buckets = this.#buckets;
@@ -109,7 +111,7 @@ class HashMap {
     }
     return result;
   }
-
+  // returns array of values
   values() {
     let result = [];
     const buckets = this.#buckets;
@@ -124,7 +126,7 @@ class HashMap {
     }
     return result;
   }
-
+  // returns array of key value pairs
   entries() {
     let result = [];
     const buckets = this.#buckets;
