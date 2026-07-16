@@ -77,7 +77,7 @@ export class HashMap {
   get(key) {
     const hashKey = this.hash(key);
     if (!this.#buckets[hashKey]) return null;
-    return this.#buckets[hashKey].at(key);
+    return this.#buckets[hashKey].at(key).value;
   }
 
   //returns true if it the bucket has the key otherwise returns false
