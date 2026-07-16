@@ -95,6 +95,21 @@ class HashMap {
     }
     return result;
   }
+
+  entries() {
+    let result = [];
+    const buckets = this.buckets;
+    for (const items of buckets) {
+      if (!items) continue;
+      let current = items._head;
+
+      while (current) {
+        result.push([current.key, current.value]);
+        current = current.nextNode;
+      }
+    }
+    return result;
+  }
 }
 
 const test = new HashMap();
@@ -104,4 +119,4 @@ test.set("Sitass", "black");
 test.set("kinth", "white");
 test.remove("Sitassss");
 
-console.log(test.values());
+console.log(test.entries());
