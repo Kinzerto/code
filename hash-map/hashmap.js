@@ -24,7 +24,7 @@ export class HashMap {
   }
 
   // Calculate if the load exceeds if it does double the buckets size and rehash every value
-  resize() {
+  #resizeIfNeeded() {
     const oldBucket = this.#buckets;
     const calculateLoad = this.#size / this.#capacity;
     // console.log(calculateLoad);
@@ -47,7 +47,7 @@ export class HashMap {
 
   //adds key value pair to bucket
   set(key, value = 0) {
-    this.resize();
+    this.#resizeIfNeeded();
 
     const index = this.hash(key);
 
