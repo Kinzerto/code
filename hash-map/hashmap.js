@@ -1,13 +1,17 @@
 import { LinkedList, Node } from "./linked-list.js";
 
 class HashMap {
+  #capacity;
+  #load;
+  #buckets;
+  #size;
   constructor(capacity = 16) {
-    this.capacity = capacity;
-    this.load = 0.75;
-    this.buckets = new Array(this.capacity);
-    this.size = 0;
+    this.#capacity = capacity;
+    this.#load = 0.75;
+    this.#buckets = new Array(this.#capacity);
+    this.#size = 0;
   }
-  // hash each letters to number and add them all together
+  // Hash the returned key argument of each letters to number and add them all together and calculate and return to which array index will it go
   hash(key) {
     let hashCode = 0;
 
@@ -16,18 +20,19 @@ class HashMap {
       hashCode = primeNumber * hashCode + key.charCodeAt(i);
     }
 
-    return hashCode % this.capacity;
+    return hashCode % this.#capacity;
   }
 
+  // Calculate if the load exceeds if it does double the buckets size and rehash every value
   resize() {
-    const oldBucket = this.buckets;
-    const calculateLoad = this.size / this.capacity;
-    console.log(calculateLoad);
-    if (calculateLoad < this.load) return;
+    const oldBucket = this.#buckets;
+    const calculateLoad = this.#size / this.#capacity;
+    // console.log(calculateLoad);
+    if (calculateLoad < this.#load) return;
 
-    this.size = 0;
-    this.capacity *= 2;
-    this.buckets = new Array(this.capacity);
+    this.#size = 0;
+    this.#capacity *= 2;
+    this.#buckets = new Array(this.#capacity);
 
     for (let data of oldBucket) {
       if (!data) continue;
@@ -40,56 +45,59 @@ class HashMap {
     }
   }
 
+  //adds key value pair to bucket
   set(key, value = 0) {
+    this.resize();
     const property = this.hash(key);
-    // console.log(property);
-    //if the array index doesnt have a value create a linked list and append a value else if array has linked list just append the value
-    if (!this.buckets[property]) {
-      this.buckets[property] = new LinkedList();
-      this.buckets[property].append(key, value);
+
+    if (!this.#buckets[property]) {
+      this.#buckets[property] = new LinkedList();
+      this.#buckets[property].append(key, value);
     } else {
-      this.buckets[property].append(key, value);
+      this.#buckets[property].append(key, value);
     }
-    this.size++;
+    this.#size++;
   }
 
   // get the value based on keys
   get(key) {
     const hashKey = this.hash(key);
-    if (!this.buckets[hashKey]) return null;
-    return this.buckets[hashKey].at(key);
+    if (!this.#buckets[hashKey]) return null;
+    return this.#buckets[hashKey].at(key);
   }
 
+  //returns true if it the bucket has the key otherwise returns false
   has(key) {
     const hashKey = this.hash(key);
-    if (!this.buckets[hashKey]) return false;
-    return this.buckets[hashKey].contains(key);
+    if (!this.#buckets[hashKey]) return false;
+    return this.#buckets[hashKey].contains(key);
   }
 
+  //remove the
   remove(key) {
     const hashKey = this.hash(key);
-    if (!this.buckets[hashKey]) return;
+    if (!this.#buckets[hashKey]) return;
 
-    const hasRemove = this.buckets[hashKey].removeAt(key);
+    const hasRemove = this.#buckets[hashKey].removeAt(key);
 
     if (hasRemove) {
-      this.size--;
+      this.#size--;
       return hasRemove;
     }
   }
 
   length() {
-    return this.size;
+    return this.#size;
   }
 
   clear() {
-    this.buckets = new Array(16);
-    this.size = 0;
+    this.#buckets = new Array(16);
+    this.#size = 0;
   }
 
   keys() {
     let result = [];
-    const buckets = this.buckets;
+    const buckets = this.#buckets;
     for (const items of buckets) {
       if (!items) continue;
       let current = items._head;
@@ -104,7 +112,7 @@ class HashMap {
 
   values() {
     let result = [];
-    const buckets = this.buckets;
+    const buckets = this.#buckets;
     for (const items of buckets) {
       if (!items) continue;
       let current = items._head;
@@ -119,7 +127,7 @@ class HashMap {
 
   entries() {
     let result = [];
-    const buckets = this.buckets;
+    const buckets = this.#buckets;
     for (const items of buckets) {
       if (!items) continue;
       let current = items._head;
@@ -132,12 +140,8 @@ class HashMap {
     return result;
   }
 }
+const test = new HashMap(); // or HashMap() if using a factory
 
-const test = new HashMap();
-test.set("Rama", "red");
-test.set("Sita", "yellow");
-test.set("Sitass", "black");
-test.set("kinth", "white");
 test.set("apple", "red");
 test.set("banana", "yellow");
 test.set("carrot", "orange");
@@ -150,9 +154,6 @@ test.set("ice cream", "white");
 test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
+test.set("kinth", "enirique");
 
-console.log(test.resize());
-console.log(test.size);
-console.log(test.capacity);
-
-console.log(test.buckets);
+console.log(test.length());
