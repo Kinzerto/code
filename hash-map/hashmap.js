@@ -1,10 +1,10 @@
 import { LinkedList, Node } from "./linked-list.js";
 
 class HashMap {
-  constructor(load = 0.75, capacity = 16) {
-    this.load = load;
+  constructor(capacity = 16) {
     this.capacity = capacity;
-    this.buckets = new Array(16);
+    this.load = 0.75;
+    this.buckets = new Array(this.capacity);
     this.size = 0;
   }
   // hash each letters to number and add them all together
@@ -17,6 +17,27 @@ class HashMap {
     }
 
     return hashCode % this.capacity;
+  }
+
+  resize() {
+    const oldBucket = this.buckets;
+    const calculateLoad = this.size / this.capacity;
+    console.log(calculateLoad);
+    if (calculateLoad < this.load) return;
+
+    this.size = 0;
+    this.capacity *= 2;
+    this.buckets = new Array(this.capacity);
+
+    for (let data of oldBucket) {
+      if (!data) continue;
+      let current = data._head;
+
+      while (current) {
+        this.set(current.key, current.value);
+        current = current.nextNode;
+      }
+    }
   }
 
   set(key, value = 0) {
@@ -117,6 +138,21 @@ test.set("Rama", "red");
 test.set("Sita", "yellow");
 test.set("Sitass", "black");
 test.set("kinth", "white");
-test.remove("Sitassss");
+test.set("apple", "red");
+test.set("banana", "yellow");
+test.set("carrot", "orange");
+test.set("dog", "brown");
+test.set("elephant", "gray");
+test.set("frog", "green");
+test.set("grape", "purple");
+test.set("hat", "black");
+test.set("ice cream", "white");
+test.set("jacket", "blue");
+test.set("kite", "pink");
+test.set("lion", "golden");
 
-console.log(test.entries());
+console.log(test.resize());
+console.log(test.size);
+console.log(test.capacity);
+
+console.log(test.buckets);
