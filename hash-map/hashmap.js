@@ -1,4 +1,4 @@
-import { LinkedList, Node } from "./linked-list.js";
+import { LinkedList } from "./linked-list.js";
 
 export class HashMap {
   #capacity;
@@ -12,9 +12,6 @@ export class HashMap {
     this.#size = 0;
   }
   // Hash the returned key argument of each letters to number and add them all together and calculate and return to which array index will it go
-  getBucket() {
-    return this.#buckets;
-  }
   hash(key) {
     let hashCode = 0;
 
@@ -39,7 +36,7 @@ export class HashMap {
 
     for (let data of oldBucket) {
       if (!data) continue;
-      let current = data._head;
+      let current = data.head();
 
       while (current) {
         this.set(current.key, current.value);
@@ -61,7 +58,7 @@ export class HashMap {
       return;
     }
 
-    let current = this.#buckets[index]._head;
+    let current = this.#buckets[index].head();
     while (current) {
       if (current.key === key) {
         current.value = value; // overwrite
@@ -77,7 +74,8 @@ export class HashMap {
   get(key) {
     const hashKey = this.hash(key);
     if (!this.#buckets[hashKey]) return null;
-    return this.#buckets[hashKey].at(key).value;
+    const node = this.#buckets[hashKey].at(key);
+    return node ? node.value : null;
   }
 
   //returns true if it the bucket has the key otherwise returns false
@@ -106,17 +104,17 @@ export class HashMap {
 
   //clears the bucket and set size to 0
   clear() {
-    this.#buckets = new Array(16);
+    this.#capacity = 16;
+    this.#buckets = new Array(this.#capacity);
     this.#size = 0;
   }
-
   // returns array of keys
   keys() {
     let result = [];
     const buckets = this.#buckets;
     for (const items of buckets) {
       if (!items) continue;
-      let current = items._head;
+      let current = items.head();
 
       while (current) {
         result.push(current.key);
@@ -131,7 +129,7 @@ export class HashMap {
     const buckets = this.#buckets;
     for (const items of buckets) {
       if (!items) continue;
-      let current = items._head;
+      let current = items.head();
 
       while (current) {
         result.push(current.value);
@@ -146,7 +144,7 @@ export class HashMap {
     const buckets = this.#buckets;
     for (const items of buckets) {
       if (!items) continue;
-      let current = items._head;
+      let current = items.head();
 
       while (current) {
         result.push([current.key, current.value]);
