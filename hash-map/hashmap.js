@@ -1,6 +1,6 @@
 import { LinkedList, Node } from "./linked-list.js";
 
-class HashMap {
+export class HashMap {
   #capacity;
   #load;
   #buckets;
@@ -12,6 +12,9 @@ class HashMap {
     this.#size = 0;
   }
   // Hash the returned key argument of each letters to number and add them all together and calculate and return to which array index will it go
+  getBucket() {
+    return this.#buckets;
+  }
   hash(key) {
     let hashCode = 0;
 
@@ -48,14 +51,25 @@ class HashMap {
   //adds key value pair to bucket
   set(key, value = 0) {
     this.resize();
-    const property = this.hash(key);
 
-    if (!this.#buckets[property]) {
-      this.#buckets[property] = new LinkedList();
-      this.#buckets[property].append(key, value);
-    } else {
-      this.#buckets[property].append(key, value);
+    const index = this.hash(key);
+
+    if (!this.#buckets[index]) {
+      this.#buckets[index] = new LinkedList();
+      this.#buckets[index].append(key, value);
+      this.#size++;
+      return;
     }
+
+    let current = this.#buckets[index]._head;
+    while (current) {
+      if (current.key === key) {
+        current.value = value; // overwrite
+        return;
+      }
+      current = current.nextNode;
+    }
+    this.#buckets[index].append(key, value);
     this.#size++;
   }
 
@@ -142,20 +156,3 @@ class HashMap {
     return result;
   }
 }
-const test = new HashMap(); // or HashMap() if using a factory
-
-test.set("apple", "red");
-test.set("banana", "yellow");
-test.set("carrot", "orange");
-test.set("dog", "brown");
-test.set("elephant", "gray");
-test.set("frog", "green");
-test.set("grape", "purple");
-test.set("hat", "black");
-test.set("ice cream", "white");
-test.set("jacket", "blue");
-test.set("kite", "pink");
-test.set("lion", "golden");
-test.set("kinth", "enirique");
-
-console.log(test.length());
