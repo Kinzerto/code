@@ -26,11 +26,6 @@ export class LinkedList {
     this._size++;
   }
 
-  prepend(key, value) {
-    this._head = new Node(value, this._head);
-    this._size++;
-  }
-
   size() {
     return this._size;
   }
@@ -77,58 +72,6 @@ export class LinkedList {
       current = current.nextNode;
     }
     return false;
-  }
-
-  findIndex(value) {
-    let current = this._head;
-    let index = 0;
-    while (current != null) {
-      if (value === current.value) {
-        return index;
-      }
-      index++;
-      current = current.nextNode;
-    }
-    return -1;
-  }
-
-  toString() {
-    if (!this._head) return "";
-    let current = this._head;
-    let val = "";
-    while (current) {
-      val += `(${current.value}) -> `;
-      current = current.nextNode;
-    }
-    return `${val}null`;
-  }
-
-  insertAt(index, ...values) {
-    if (index < 0) {
-      throw new RangeError("Index must be greater than or equal to 0");
-    }
-
-    let prev = null;
-    let current = this._head;
-
-    for (let i = 0; i < index; i++) {
-      if (current === null) {
-        throw new RangeError("Index out of bounds");
-      }
-      prev = current;
-      current = current.nextNode;
-    }
-
-    values.forEach((node) => {
-      if (!prev) {
-        this._head = new Node(node, this._head);
-        prev = this._head;
-      } else {
-        prev.nextNode = new Node(node, current);
-        prev = prev.nextNode;
-      }
-      this._size++;
-    });
   }
 
   removeAt(key) {
