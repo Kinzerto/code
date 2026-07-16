@@ -66,18 +66,20 @@ class HashMap {
     this.size = 0;
   }
 
-  // keys() {
-  //   let newArr = [];
-  //   const current = this.buckets;
-  //   for (const items of current) {
-  //     if (!items) continue;
+  keys() {
+    let result = [];
+    const buckets = this.buckets;
+    for (const items of buckets) {
+      if (!items) continue;
+      let current = items._head;
 
-  //     newArr.push(items);
-  //   }
-  //   for (const items of newArr) {
-  //     console.log(items._head);
-  //   }
-  // }
+      while (current) {
+        result.push(current.key);
+        current = current.nextNode;
+      }
+    }
+    return result;
+  }
 }
 
 const test = new HashMap();
