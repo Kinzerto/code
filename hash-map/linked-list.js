@@ -161,16 +161,3 @@ export class LinkedList {
     if (current === null) return null;
   }
 }
-
-const list = new LinkedList();
-list.append("waffle", "dog");
-list.append("Gwyneth", "Althea");
-
-// list.append("Gwyneth", "Althea");
-// console.log(list.pop());
-// list.append("Jod", "dd");
-// list.removeAt("Jod");
-
-// console.log(list.toString());
-console.log(list._lastVal);
-// console.log(list._lastVal);
