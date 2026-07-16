@@ -44,7 +44,7 @@ export class LinkedList {
   at(key) {
     let current = this._head;
 
-    while (current.nextNode) {
+    while (current) {
       if (current.key === key) {
         return current;
       }
